@@ -3,758 +3,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 雷达 — 开源工具追踪 · 资讯聚合</title>
+<title>AI Radar - 人工智能资讯雷达</title>
 <style>
-  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
   :root {
-    --bg: #080b14;
-    --bg2: #0d1122;
-    --card: #111627;
-    --card-hover: #161c35;
-    --border: #1a2140;
-    --text: #d4d8e8;
-    --text2: #9499b8;
-    --text3: #5c6080;
-    --accent: #6c8cff;
-    --accent2: #4acfac;
-    --accent3: #ff6b8a;
-    --gold: #f5b642;
-    --silver: #b8c0d0;
-    --bronze: #d4946a;
-    --green: #4acfac;
-    --tag-bg: rgba(108,140,255,0.10);
-    --tag-text: #8a9fff;
+    --bg: #0f0f14;
+    --card-bg: #1a1a24;
+    --border: #2a2a3a;
+    --text: #e0e0e0;
+    --text-secondary: #9090a0;
+    --accent: #6c5ce7;
+    --accent-glow: rgba(108, 92, 231, 0.25);
+    --tag-bg: rgba(108, 92, 231, 0.12);
+    --tag-text: #a78bfa;
+    --green: #00d68f;
+    --red: #ff6b6b;
+    --orange: #ffa94d;
+    --blue: #4dabf7;
   }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
     min-height: 100vh;
   }
-
-  /* ===== Layout ===== */
-  .topbar {
-    background: var(--bg2);
-    border-bottom: 1px solid var(--border);
-    position: sticky; top:0; z-index:100;
-    backdrop-filter: blur(12px);
+  header {
+    padding: 40px 24px 32px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(108,92,231,0.08) 0%, transparent 100%);
   }
-  .topbar-inner {
-    max-width: 1200px; margin:0 auto; padding:0 24px;
-    display:flex; align-items:center; justify-content:space-between; height:56px;
+  header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #a78bfa, #6c5ce7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
-  .logo {
-    font-weight:800; font-size:1.15rem; letter-spacing:-0.02em;
-    background: linear-gradient(135deg, #6c8cff 0%, #4acfac 100%);
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-    background-clip:text;
+  header .subtitle {
+    margin-top: 8px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
   }
-  .logo-sub { font-size:0.7rem; color:var(--text3); margin-left:6px; font-weight:400; }
-  .topbar-nav { display:flex; gap:28px; }
-  .topbar-nav a {
-    color:var(--text2); text-decoration:none; font-size:0.85rem; font-weight:500;
-    transition: color 0.15s; padding:6px 0; border-bottom:2px solid transparent;
+  .updated {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 0.8rem;
   }
-  .topbar-nav a:hover, .topbar-nav a.active { color:var(--text); border-bottom-color:var(--accent); }
-
-  .container { max-width:1200px; margin:0 auto; padding:32px 24px 64px; }
-
-  /* ===== Hero ===== */
-  .hero {
-    text-align:center; padding:40px 0 32px;
+  .news-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+    gap: 20px;
   }
-  .hero h1 { font-size:2.2rem; font-weight:800; letter-spacing:-0.03em; margin-bottom:6px; }
-  .hero .sub { color:var(--text3); font-size:0.9rem; }
-  .update-badge {
-    display:inline-block; margin-top:12px; font-size:0.75rem; color:var(--green);
-    background:rgba(74,207,172,0.08); border:1px solid rgba(74,207,172,0.2);
-    padding:4px 14px; border-radius:16px;
+  .news-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
   }
-
-  /* ===== Section Header ===== */
-  .section-header {
-    display:flex; align-items:baseline; justify-content:space-between;
-    margin:40px 0 20px; padding-bottom:10px; border-bottom:1px solid var(--border);
+  .news-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 24px var(--accent-glow);
   }
-  .section-header h2 { font-size:1.2rem; font-weight:700; }
-  .section-header .badge { font-size:0.72rem; color:var(--text3); }
-
-  /* ===== Tool Cards ===== */
-  .tool-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); gap:12px; }
-  .tool-card {
-    background:var(--card); border:1px solid var(--border); border-radius:10px;
-    padding:18px 20px; transition: all 0.18s; cursor:default;
+  .news-card .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 0.03em;
   }
-  .tool-card:hover { background:var(--card-hover); border-color:#283060; transform:translateY(-1px); }
-  .tool-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:8px; }
-  .tool-name { font-weight:600; font-size:0.95rem; text-decoration:none; color:var(--text); }
-  .tool-name:hover { color:var(--accent); }
-  .tool-lang {
-    font-size:0.65rem; padding:1px 7px; border-radius:6px; background:rgba(255,255,255,0.04);
-    border:1px solid var(--border); color:var(--text2); white-space:nowrap;
+  .tag-model { background: rgba(77, 171, 247, 0.15); color: var(--blue); }
+  .tag-agent { background: rgba(0, 214, 143, 0.15); color: var(--green); }
+  .tag-product { background: rgba(255, 169, 77, 0.15); color: var(--orange); }
+  .tag-capital { background: rgba(255, 107, 107, 0.15); color: var(--red); }
+  .tag-open { background: rgba(167, 139, 250, 0.15); color: var(--tag-text); }
+  .tag-research { background: rgba(206, 147, 216, 0.15); color: #ce93d8; }
+  .news-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #f0f0f0;
+    line-height: 1.4;
   }
-  .tool-stars { display:flex; gap:10px; font-size:0.78rem; flex-shrink:0; }
-  .tool-stars .total { color:var(--text2); }
-  .tool-stars .weekly { color:var(--green); font-weight:600; }
-  .tool-desc { font-size:0.83rem; color:var(--text2); margin-bottom:10px; line-height:1.55; }
-  .tool-features { margin-bottom:8px; }
-  .tool-features li { font-size:0.8rem; color:var(--text2); padding:1px 0 1px 14px; position:relative; }
-  .tool-features li::before { content:''; position:absolute; left:0; top:7px; width:5px; height:5px; border-radius:50%; background:var(--accent); opacity:0.5; }
-  .tool-tags { display:flex; flex-wrap:wrap; gap:5px; }
-  .tool-tag { font-size:0.68rem; padding:2px 8px; border-radius:10px; background:var(--tag-bg); color:var(--tag-text); }
-
-  .rank-num {
-    font-size:0.72rem; font-weight:800; width:22px; height:22px; border-radius:6px;
-    display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
+  .news-card h3 a {
+    color: inherit;
+    text-decoration: none;
   }
-
-  /* ===== News ===== */
-  .news-list { display:flex; flex-direction:column; gap:8px; }
-  .news-item {
-    background:var(--card); border:1px solid var(--border); border-radius:10px;
-    padding:16px 20px; transition: all 0.15s;
+  .news-card h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
   }
-  .news-item:hover { background:var(--card-hover); }
-  .news-item a { color:var(--text); text-decoration:none; font-weight:600; font-size:0.92rem; display:block; margin-bottom:4px; }
-  .news-item a:hover { color:var(--accent); }
-  .news-meta { font-size:0.72rem; color:var(--text3); display:flex; gap:12px; flex-wrap:wrap; }
-  .news-meta .source { color:var(--accent2); }
-  .news-snippet { font-size:0.8rem; color:var(--text2); margin-top:4px; line-height:1.5; }
-
-  /* ===== Ranking Table ===== */
-  .ranking-table { width:100%; border-collapse:collapse; }
-  .ranking-table th {
-    text-align:left; font-size:0.72rem; color:var(--text3); font-weight:600;
-    text-transform:uppercase; letter-spacing:0.06em; padding:0 12px 8px;
+  .news-card .summary {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    line-height: 1.55;
   }
-  .ranking-table td { padding:10px 12px; font-size:0.85rem; border-bottom:1px solid var(--border); }
-  .ranking-table tr:hover td { background:rgba(255,255,255,0.02); }
-  .ranking-table .rnk { width:40px; text-align:center; font-weight:700; }
-  .ranking-table .rnk-1 { color:var(--gold); }
-  .ranking-table .rnk-2 { color:var(--silver); }
-  .ranking-table .rnk-3 { color:var(--bronze); }
-  .ranking-table a { color:var(--accent); text-decoration:none; font-weight:600; }
-  .ranking-table a:hover { text-decoration:underline; }
-
-  /* ===== Footer ===== */
-  .footer {
-    margin-top:56px; text-align:center; font-size:0.75rem; color:var(--text3); line-height:2;
-    border-top:1px solid var(--border); padding-top:28px;
+  .news-card .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
   }
-  .footer a { color:var(--accent); text-decoration:none; }
-  .footer a:hover { text-decoration:underline; }
-
-  /* Nav tabs */
-  .tab-bar { display:flex; gap:0; margin-bottom:24px; }
-  .tab-btn {
-    flex:1; padding:10px; text-align:center; background:transparent; border:1px solid var(--border);
-    color:var(--text2); cursor:pointer; font-size:0.85rem; font-weight:500; transition:all 0.15s;
+  .news-card .source {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
   }
-  .tab-btn:first-child { border-radius:8px 0 0 8px; }
-  .tab-btn:last-child { border-radius:0 8px 8px 0; }
-  .tab-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
-  .tab-btn:hover:not(.active) { background:var(--card-hover); }
-
-  .tab-content { display:none; }
-  .tab-content.active { display:block; }
-
-  .period-badge {
-    display:inline-block; font-size:0.72rem; background:rgba(108,140,255,0.08);
-    border:1px solid rgba(108,140,255,0.2); padding:2px 10px; border-radius:12px;
-    color:var(--accent); margin-bottom:12px;
+  .news-card .source:hover { text-decoration: underline; }
+  .news-card .date {
+    opacity: 0.7;
   }
-
-  /* ===== Stats Row ===== */
-  .stats-row {
-    display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-bottom:32px;
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--border);
   }
-  .stat-box {
-    background:var(--card); border:1px solid var(--border); border-radius:10px;
-    padding:16px; text-align:center;
-  }
-  .stat-box .val { font-size:1.6rem; font-weight:800; color:var(--accent); }
-  .stat-box .lbl { font-size:0.72rem; color:var(--text3); margin-top:2px; }
-
-  /* ===== Insight Box ===== */
-  .insight-box {
-    background: linear-gradient(135deg, rgba(108,140,255,0.06) 0%, rgba(74,207,172,0.06) 100%);
-    border:1px solid var(--border); border-radius:10px; padding:16px 20px; margin-bottom:24px;
-  }
-  .insight-box p { font-size:0.82rem; color:var(--text2); line-height:1.7; }
-  .insight-box strong { color:var(--accent2); }
-
-  @media (max-width:768px) {
-    .tool-grid { grid-template-columns:1fr; }
-    .stats-row { grid-template-columns:repeat(2,1fr); }
-    .topbar-nav { gap:14px; }
-    .hero h1 { font-size:1.5rem; }
-    .ranking-table { font-size:0.75rem; }
+  @media (max-width: 540px) {
+    .news-grid { grid-template-columns: 1fr; padding: 0 12px 40px; }
+    .news-card { padding: 18px; }
   }
 </style>
 </head>
 <body>
+<header>
+  <h1>AI Radar</h1>
+  <p class="subtitle">人工智能前沿资讯 · 模型 · Agent · 产业动态</p>
+  <span class="updated">更新于 2025-06-29</span>
+</header>
 
-<!-- Topbar -->
-<div class="topbar">
-  <div class="topbar-inner">
-    <div>
-      <span class="logo">AI 雷达</span><span class="logo-sub">Radar</span>
+<main class="news-grid">
+
+  <!-- 资讯 1 -->
+  <article class="news-card">
+    <span class="tag tag-model">大模型</span>
+    <h3><a href="https://blog.google/technology/ai/gemini-2-5-pro/" target="_blank" rel="noopener">Google Gemini 2.5 Pro (06-05) 登顶 LMArena，全领域 SOTA</a></h3>
+    <p class="summary">谷歌发布 Gemini 2.5 Pro 升级预览版，LMArena Elo 跃升 24 分至 1470，在数学、编程、推理基准测试中全面刷新 SOTA，超越 o3、Claude 4 与 DeepSeek-R1。新增最高 32K 思考预算，改进了函数调用能力。</p>
+    <div class="meta">
+      <a class="source" href="https://blog.google/technology/ai/gemini-2-5-pro/" target="_blank" rel="noopener">Google AI Blog</a>
+      <span class="date">2025-06-06</span>
     </div>
-    <div class="topbar-nav">
-      <a href="#trending" class="active" onclick="switchTab('trending', this)">趋势工具</a>
-      <a href="#rank" onclick="switchTab('rank', this)">总排行榜</a>
-      <a href="#news" onclick="switchTab('news', this)">AI 资讯</a>
+  </article>
+
+  <!-- 资讯 2 -->
+  <article class="news-card">
+    <span class="tag tag-agent">Agent</span>
+    <h3><a href="https://www.anthropic.com/news/claude-code" target="_blank" rel="noopener">Claude Code GA 正式发布，全面开放 Pro 用户</a></h3>
+    <p class="summary">Anthropic 旗下终端 AI 编程工具 Claude Code 结束 Beta，正式 GA 并面向 Pro/Max 订阅用户开放。支持 VS Code、JetBrains 扩展及 MCP 协议，在 SWE-bench 和 Terminal-bench 上领先，已被 Figma、Ramp 等企业采用。</p>
+    <div class="meta">
+      <a class="source" href="https://www.anthropic.com/news/claude-code" target="_blank" rel="noopener">Anthropic</a>
+      <span class="date">2025-06-04</span>
     </div>
-  </div>
-</div>
+  </article>
 
-<div class="container">
-
-  <!-- Hero -->
-  <div class="hero">
-    <h1>开源 AI 工具 · 趋势追踪</h1>
-    <p class="sub">每周扫描 GitHub Trending 筛选 AI / ML 热门项目，补充中文解读与适用场景</p>
-    <span class="update-badge">● 实时更新中 · 最近刷新 2026-06-25 CST</span>
-  </div>
-
-  <!-- Stats -->
-  <div class="stats-row">
-    <div class="stat-box"><div class="val">12</div><div class="lbl">本周 AI 项目</div></div>
-    <div class="stat-box"><div class="val">~72K</div><div class="lbl">本周新增 Star</div></div>
-    <div class="stat-box"><div class="val">~420K</div><div class="lbl">项目 Star 总量</div></div>
-    <div class="stat-box"><div class="val">5</div><div class="lbl">涉及编程语言</div></div>
-  </div>
-
-  <!-- ==================== TAB: TRENDING ==================== -->
-  <div class="tab-content active" id="tab-trending">
-
-    <div class="section-header">
-      <h2>📈 本周爆款</h2>
-      <span class="period-badge">2026-06-18 ~ 2026-06-25</span>
+  <!-- 资讯 3 -->
+  <article class="news-card">
+    <span class="tag tag-model">大模型</span>
+    <h3><a href="https://developer.huawei.com/consumer/cn/" target="_blank" rel="noopener">华为 HDC 2025：盘古大模型 5.5 + 盘古 DeepDiver Agent 发布</a></h3>
+    <p class="summary">华为在 HDC 2025 发布盘古大模型 5.5，覆盖 NLP、多模态、预测、科学计算、CV 五大领域。同步推出开放域信息获取 Agent"盘古 DeepDiver"，可在 5 分钟内完成超 10 跳复杂问答并生成万字调研报告，7B 模型效果接近 DeepSeek-R1。</p>
+    <div class="meta">
+      <a class="source" href="https://developer.huawei.com/consumer/cn/" target="_blank" rel="noopener">华为开发者</a>
+      <span class="date">2025-06-20</span>
     </div>
+  </article>
 
-    <!-- 本周洞察 -->
-    <div class="insight-box">
-      <p>
-        <strong>本周洞察：</strong>AI Agent 基础设施继续主导 GitHub 热榜。<strong>OpenMontage</strong> 以 Agent 驱动视频制作的创新场景成为本周最大黑马，单周暴涨 15K+ Star。<strong>Headroom</strong> 的上下文压缩方案直击 LLM Token 成本痛点，+13K 位居第二。Agent 技能生态（编码/PM/安全）全面开花，标志着 AI Agent 从"能聊天"到"能干活"的关键跨越。
-      </p>
+  <!-- 资讯 4 -->
+  <article class="news-card">
+    <span class="tag tag-capital">资本</span>
+    <h3><a href="https://www.reuters.com/technology/artificial-intelligence/" target="_blank" rel="noopener">Thinking Machines Lab 完成 20 亿美元种子轮，估值 100 亿美元</a></h3>
+    <p class="summary">前 OpenAI CTO Mira Murati 创立的 AI 公司 Thinking Machines Lab 完成史上最大种子轮融资——20 亿美元，估值达 100 亿美元。公司方向聚焦 AGI 安全与对齐研究，引发行业对"后 OpenAI 时代"AI 人才与资本流向的高度关注。</p>
+    <div class="meta">
+      <a class="source" href="https://www.reuters.com/technology/artificial-intelligence/" target="_blank" rel="noopener">Reuters</a>
+      <span class="date">2025-06-21</span>
     </div>
+  </article>
 
-    <div class="tool-grid">
-      <!-- 1 -->
-      <div class="tool-card">
-        <div class="tool-top">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="rank-num" style="background:rgba(245,182,66,0.18);color:var(--gold);font-size:0.72rem;font-weight:800;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;">1</span>
-            <a class="tool-name" href="https://github.com/calesthio/OpenMontage" target="_blank" rel="noopener">calesthio/OpenMontage</a>
-            <span class="tool-lang">Python</span>
-          </div>
-          <div class="tool-stars"><span class="total">★19,114</span><span class="weekly">+15,000</span></div>
-        </div>
-        <p class="tool-desc">全球首个开源的 Agent 驱动视频制作系统，12 条生产管线 + 52 个工具 + 500+ Agent 技能，将 AI 编码助手变成完整视频工作室。支持零 API Key 启动。</p>
-        <ul class="tool-features">
-          <li>12 条管线覆盖脚本/分镜/字幕/合成全链路</li>
-<li>支持 Piper TTS、豆包语音等本地 TTS 引擎</li>
-<li>单条视频成本可压至 $0.15，AGPL-3.0 开源</li>
-        </ul>
-        <div class="tool-tags">
-          <span class="tool-tag">视频制作</span>
-<span class="tool-tag">Agent 驱动</span>
-<span class="tool-tag">多模态</span>
-        </div>
-      </div>
-
-      <!-- 2 -->
-      <div class="tool-card">
-        <div class="tool-top">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="rank-num" style="background:rgba(184,192,208,0.12);color:var(--silver);font-size:0.72rem;font-weight:800;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;">2</span>
-            <a class="tool-name" href="https://github.com/chopratejas/headroom" target="_blank" rel="noopener">chopratejas/headroom</a>
-            <span class="tool-lang">Python</span>
-          </div>
-          <div class="tool-stars"><span class="total">★39,000</span><span class="weekly">+13,000</span></div>
-        </div>
-        <p class="tool-desc">LLM 上下文压缩层，6 种压缩算法将终端输出/日志/文件在送入大模型前压缩，Token 减少 60-95%，答案质量不变。提供库/代理/MCP 三种形态。</p>
-        <ul class="tool-features">
-          <li>6 种压缩算法，支持库/代理/MCP 多种使用方式</li>
-<li>pip install 一行安装，零侵入接入现有流水线</li>
-<li>日志分析、CI/CD 诊断场景下成本优化显著</li>
-        </ul>
-        <div class="tool-tags">
-          <span class="tool-tag">上下文压缩</span>
-<span class="tool-tag">成本优化</span>
-<span class="tool-tag">MCP</span>
-        </div>
-      </div>
-
-      <!-- 3 -->
-      <div class="tool-card">
-        <div class="tool-top">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="rank-num" style="background:rgba(212,148,106,0.15);color:var(--bronze);font-size:0.72rem;font-weight:800;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;">3</span>
-            <a class="tool-name" href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">Panniantong/Agent-Reach</a>
-            <span class="tool-lang">Python</span>
-          </div>
-          <div class="tool-stars"><span class="total">★35,000</span><span class="weekly">+8,300</span></div>
-        </div>
-        <p class="tool-desc">赋予 AI Agent 跨平台互联网视觉，一键搜索 Twitter/X、Reddit、YouTube、GitHub、B站、小红书等平台，零 API 费用。</p>
-        <ul class="tool-features">
-          <li>原生支持 MCP 协议接入</li>
-<li>自动处理 API 认证和反爬</li>
-<li>零 API 费用，个人和中小团队友好</li>
-        </ul>
-        <div class="tool-tags">
-          <span class="tool-tag">网络搜索</span>
-<span class="tool-tag">跨平台</span>
-<span class="tool-tag">MCP</span>
-        </div>
-      </div>
-
-      <!-- 4 -->
-      <div class="tool-card">
-        <div class="tool-top">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="rank-num">4</span>
-            <a class="tool-name" href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a>
-            <span class="tool-lang">Shell</span>
-          </div>
-          <div class="tool-stars"><span class="total">★64,000</span><span class="weekly">+7,200</span></div>
-        </div>
-        <p class="tool-desc">由 Chrome V8 性能工程前负责人 Addy Osmani 发起，将高级工程师工作流封装为 7 个斜杠命令，覆盖从需求到上线的完整开发生命周期。</p>
-        <ul class="tool-features">
-          <li>/spec /plan /build /test /review /code-simplify /ship 七大命令</li>
-<li>适配 Claude Code、Cursor、Copilot、Windsurf 等主流工具</li>
-<li>每个技能均为标准化 Shell 脚本，Fork 即用</li>
-        </ul>
-        <div class="tool-tags">
-          <span class="tool-tag">工程规范</span>
-<span class="tool-tag">AI 编码</span>
-<span class="tool-tag">CI/CD</span>
-        </div>
-      </div>
-
-      <!-- 5 -->
-      <div class="tool-card">
-        <div class="tool-top">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="rank-num">5</span>
-            <a class="tool-name" href="https://github.com/NVIDIA/SkillSpector" target="_blank" rel="noopener">NVIDIA/SkillSpector</a>
-            <span class="tool-lang">Python</span>
-          </div>
-          <div class="tool-stars"><span class="total">★8,400</span><span class="weekly">+5,000</span></div>
-        </div>
-        <p class="tool-desc">NVIDIA 开源的 AI Agent 技能安全扫描器，检测 64 种漏洞模式（提示注入、数据泄露、权限提升等），填补 Agent 技能安全审计空白。</p>
-        <ul class="tool-features">
-          <li>64 种漏洞模式检测（提示注入、数据泄露等）</li>
-<li>对接 MITRE ATLAS 等 6 大安全框架</li>
-<li>支持 CI/CD 安全门禁集成</li>
-        </ul>
-        <div class="tool-tags">
-          <span class="tool-tag">安全审计</span>
-<span class="tool-tag">Agent 安全</span>
-<span class="tool-tag">CI/CD</span>
-        </div>
-      </div>
-
-      <!-- 6 -->
-      <div class="tool-card">
-        <div class="tool-top">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="rank-num">6</span>
-            <a class="tool-name" href="https://github.com/DeusData/codebase-memory-mcp" target="_blank" rel="noopener">DeusData/codebase-memory-mcp</a>
-            <span class="tool-lang">C</span>
-          </div>
-          <div class="tool-stars"><span class="total">★8,500</span><span class="weekly">+4,200</span></div>
-        </div>
-        <p class="tool-desc">超高速代码智能 MCP 服务器，知识图谱毫秒级索引百万行代码。Linux 内核 2800 万行仅需 3 分钟，结构化查询 <1ms，Token 节省 99%。</p>
-        <ul class="tool-features">
-          <li>单静态二进制零依赖，158 种语言</li>
-<li>结构化查询 <1ms，99% Token 节省</li>
-<li>持久化知识图谱，跨会话记忆</li>
-        </ul>
-        <div class="tool-tags">
-          <span class="tool-tag">代码索引</span>
-<span class="tool-tag">MCP</span>
-<span class="tool-tag">大型项目</span>
-        </div>
-      </div>
-
-      <!-- 7 -->
-      <div class="tool-card">
-        <div class="tool-top">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="rank-num">7</span>
-            <a class="tool-name" href="https://github.com/ZhuLinsen/daily_stock_analysis" target="_blank" rel="noopener">ZhuLinsen/daily_stock_analysis</a>
-            <span class="tool-lang">Python</span>
-          </div>
-          <div class="tool-stars"><span class="total">★48,392</span><span class="weekly">+7,000</span></div>
-        </div>
-        <p class="tool-desc">LLM 驱动的多市场股票智能分析系统，覆盖 A 股/港股/美股/ETF，支持 GitHub Actions 零成本定时运行，每日自动推送分析报告。</p>
-        <ul class="tool-features">
-          <li>多源行情 + 实时新闻 + 决策看板一体化</li>
-<li>GitHub Actions 零成本定时运行</li>
-<li>覆盖 A 股/港股/美股/ETF 多市场</li>
-        </ul>
-        <div class="tool-tags">
-          <span class="tool-tag">量化分析</span>
-<span class="tool-tag">LLM 应用</span>
-<span class="tool-tag">金融 AI</span>
-        </div>
-      </div>
-
-      <!-- 8 -->
-      <div class="tool-card">
-        <div class="tool-top">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="rank-num">8</span>
-            <a class="tool-name" href="https://github.com/phuryn/pm-skills" target="_blank" rel="noopener">phuryn/pm-skills</a>
-            <span class="tool-lang">Markdown</span>
-          </div>
-          <div class="tool-stars"><span class="total">★20,000</span><span class="weekly">+3,000</span></div>
-        </div>
-        <p class="tool-desc">面向产品经理的 AI 技能市场，68 个 PM 技能 + 42 个链式工作流，覆盖产品发现、策略、PRD 撰写、发布规划等场景，将 Agent 技能工程化推向非技术岗。</p>
-        <ul class="tool-features">
-          <li>68 个 PM 技能 + 42 个链式工作流</li>
-<li>面向非技术岗位，运营/产品可复用</li>
-<li>可与 agent-skills 等工程技能集协同</li>
-        </ul>
-        <div class="tool-tags">
-          <span class="tool-tag">产品经理</span>
-<span class="tool-tag">PRD 自动化</span>
-<span class="tool-tag">竞品分析</span>
-        </div>
-      </div>
-
-      <!-- 9 -->
-      <div class="tool-card">
-        <div class="tool-top">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="rank-num">9</span>
-            <a class="tool-name" href="https://github.com/mukul975/Anthropic-Cybersecurity-Skills" target="_blank" rel="noopener">mukul975/Anthropic-Cybersecurity-Skills</a>
-            <span class="tool-lang">Python</span>
-          </div>
-          <div class="tool-stars"><span class="total">★20,533</span><span class="weekly">+4,000</span></div>
-        </div>
-        <p class="tool-desc">817 个结构化 AI Agent 网络安全技能，映射 MITRE ATT&CK、NIST CSF 2.0、MITRE ATLAS 等 6 大安全框架，适配 20+ AI 编码平台。</p>
-        <ul class="tool-features">
-          <li>817 个技能覆盖 29 个安全领域</li>
-<li>映射 6 大国际安全框架</li>
-<li>适配 Claude Code/Copilot/Cursor 等 20+ 平台</li>
-        </ul>
-        <div class="tool-tags">
-          <span class="tool-tag">网络安全</span>
-<span class="tool-tag">Agent 技能</span>
-<span class="tool-tag">Apache 2.0</span>
-        </div>
-      </div>
-
-      <!-- 10 -->
-      <div class="tool-card">
-        <div class="tool-top">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="rank-num">10</span>
-            <a class="tool-name" href="https://github.com/lfnovo/open-notebook" target="_blank" rel="noopener">lfnovo/open-notebook</a>
-            <span class="tool-lang">TypeScript</span>
-          </div>
-          <div class="tool-stars"><span class="total">★32,000</span><span class="weekly">+2,400</span></div>
-        </div>
-        <p class="tool-desc">Google NotebookLM 的开源替代，AI 驱动的笔记与文档分析，完全自托管，数据不出本机，隐私合规。</p>
-        <ul class="tool-features">
-          <li>完全开源可自托管，隐私合规</li>
-<li>AI 文档摘要/问答/关联分析</li>
-<li>多种文档格式，交互式笔记界面</li>
-        </ul>
-        <div class="tool-tags">
-          <span class="tool-tag">知识管理</span>
-<span class="tool-tag">隐私优先</span>
-<span class="tool-tag">研究工具</span>
-        </div>
-      </div>
-
-      <!-- 11 -->
-      <div class="tool-card">
-        <div class="tool-top">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="rank-num">11</span>
-            <a class="tool-name" href="https://github.com/stablyai/orca" target="_blank" rel="noopener">stablyai/orca</a>
-            <span class="tool-lang">TypeScript</span>
-          </div>
-          <div class="tool-stars"><span class="total">★7,188</span><span class="weekly">+1,397</span></div>
-        </div>
-        <p class="tool-desc">并行 AI 编码 Agent 工作台，多 Agent 协作完成任务，自带 API Key 无额外费用，桌面端与移动端均可使用。</p>
-        <ul class="tool-features">
-          <li>多 Agent 并行协作架构</li>
-<li>自带 API Key，完全掌控成本</li>
-<li>桌面 + 移动双端覆盖</li>
-        </ul>
-        <div class="tool-tags">
-          <span class="tool-tag">多 Agent</span>
-<span class="tool-tag">并行开发</span>
-<span class="tool-tag">移动端</span>
-        </div>
-      </div>
-
-      <!-- 12 -->
-      <div class="tool-card">
-        <div class="tool-top">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="rank-num">12</span>
-            <a class="tool-name" href="https://github.com/google-research/timesfm" target="_blank" rel="noopener">google-research/timesfm</a>
-            <span class="tool-lang">Python</span>
-          </div>
-          <div class="tool-stars"><span class="total">★24,079</span><span class="weekly">+1,500</span></div>
-        </div>
-        <p class="tool-desc">Google Research 时间序列基础模型，Decoder-only Transformer 架构，预训练于海量时序数据，零样本/少样本预测。</p>
-        <ul class="tool-features">
-          <li>Decoder-only Transformer，专为时序优化</li>
-<li>零样本预测，无需逐个业务训练</li>
-<li>Python SDK 一行调用</li>
-        </ul>
-        <div class="tool-tags">
-          <span class="tool-tag">时序预测</span>
-<span class="tool-tag">异常检测</span>
-<span class="tool-tag">Google</span>
-        </div>
-      </div>
-
+  <!-- 资讯 5 -->
+  <article class="news-card">
+    <span class="tag tag-open">开源</span>
+    <h3><a href="https://www.minimaxi.com/" target="_blank" rel="noopener">MiniMax 发布周：M1 开源模型 + Agent 全家桶亮相</a></h3>
+    <p class="summary">MiniMax"发布周"一口气推出推理模型 MiniMax-M1（性能比肩 DeepSeek-R1，算力成本仅 380 万）、Hailuo 02 视频生成模型、MiniMax Agent 和 Hailuo Video Agent。以极低训练成本实现顶尖性能，引发开源社区热议。</p>
+    <div class="meta">
+      <a class="source" href="https://www.minimaxi.com/" target="_blank" rel="noopener">MiniMax</a>
+      <span class="date">2025-06-17</span>
     </div>
+  </article>
 
-    <!-- 上期回顾 -->
-    <div class="section-header" style="margin-top:44px;">
-      <h2>🕐 上期热榜</h2>
-      <span class="period-badge">2026-06-11 ~ 2026-06-18</span>
+  <!-- 资讯 6 -->
+  <article class="news-card">
+    <span class="tag tag-product">产品</span>
+    <h3><a href="https://openai.com/index/introducing-operator/" target="_blank" rel="noopener">OpenAI 推出 Operator 浏览器 Agent + ChatGPT 企业连接器</a></h3>
+    <p class="summary">OpenAI 为 ChatGPT Pro 用户推出 Operator——可自主点击、输入并自我纠错的浏览器 Agent，面向自动化网页任务。同时上线企业"连接器"和"记录模式"，无缝集成 GitHub、SharePoint 等工具，自动生成会议纪要。企业用户半年增长 50% 至 300 万。</p>
+    <div class="meta">
+      <a class="source" href="https://openai.com/index/introducing-operator/" target="_blank" rel="noopener">OpenAI</a>
+      <span class="date">2025-06-23</span>
     </div>
-    <div class="tool-grid">
-      <div class="tool-card" style="opacity:0.75;">
-        <div class="tool-top">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="rank-num" style="background:rgba(245,182,66,0.18);color:var(--gold);font-size:0.72rem;font-weight:800;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;">1</span>
-            <a class="tool-name" href="https://github.com/addyosmani/agent-skills" target="_blank">addyosmani/agent-skills</a>
-            <span class="tool-lang">Shell</span>
-          </div>
-          <div class="tool-stars"><span class="weekly">+11.1K</span></div>
-        </div>
-        <p class="tool-desc">生产级 AI 编码 Agent 技能集，7 大核心命令覆盖从需求到上线的完整开发生命周期</p>
-        <div class="tool-tags"><span class="tool-tag">工程规范</span><span class="tool-tag">AI 编码</span></div>
-      </div>
-      <div class="tool-card" style="opacity:0.75;">
-        <div class="tool-top">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="rank-num" style="background:rgba(184,192,208,0.12);color:var(--silver);font-size:0.72rem;font-weight:800;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;">2</span>
-            <a class="tool-name" href="https://github.com/mvanhorn/last30days-skill" target="_blank">mvanhorn/last30days-skill</a>
-            <span class="tool-lang">Python</span>
-          </div>
-          <div class="tool-stars"><span class="weekly">+12.0K</span></div>
-        </div>
-        <p class="tool-desc">AI Agent 驱动的多平台信息搜索引擎，跨 10+ 平台按社区信号排序</p>
-        <div class="tool-tags"><span class="tool-tag">搜索</span><span class="tool-tag">Agent</span></div>
-      </div>
-      <div class="tool-card" style="opacity:0.75;">
-        <div class="tool-top">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="rank-num" style="background:rgba(212,148,106,0.15);color:var(--bronze);font-size:0.72rem;font-weight:800;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;">3</span>
-            <a class="tool-name" href="https://github.com/chopratejas/headroom" target="_blank">chopratejas/headroom</a>
-            <span class="tool-lang">Python</span>
-          </div>
-          <div class="tool-stars"><span class="weekly">+10.7K</span></div>
-        </div>
-        <p class="tool-desc">LLM 上下文压缩，Token 减少 60-95%，库/代理/MCP 多形态</p>
-        <div class="tool-tags"><span class="tool-tag">压缩</span><span class="tool-tag">LLM</span></div>
-      </div>
+  </article>
+
+  <!-- 资讯 7 -->
+  <article class="news-card">
+    <span class="tag tag-research">研究</span>
+    <h3><a href="https://deepmind.google/" target="_blank" rel="noopener">DeepMind AlphaGenome 破解基因密码 + Gemma 3n 端侧模型开源</a></h3>
+    <p class="summary">谷歌 DeepMind 发布 AlphaGenome，可一次性分析百万级 DNA 碱基序列并精准预测基因突变影响，白血病致病机制预测验证成功，被学界视为"诺奖级突破"。同期开源 Gemma 3n 多模态端侧模型，仅需 2GB 内存，支持 140 种语言。</p>
+    <div class="meta">
+      <a class="source" href="https://deepmind.google/" target="_blank" rel="noopener">Google DeepMind</a>
+      <span class="date">2025-06-25</span>
     </div>
+  </article>
 
-  </div>
-
-
-  <!-- ==================== TAB: RANKING ==================== -->
-  <div class="tab-content" id="tab-rank">
-    <div class="section-header">
-      <h2>🏆 2026年6月 AI 工具总排行</h2>
-      <span class="badge">综合周新增 Star 与累计热度</span>
+  <!-- 资讯 8 -->
+  <article class="news-card">
+    <span class="tag tag-product">应用</span>
+    <h3><a href="https://www.bytedance.com/" target="_blank" rel="noopener">豆包大模型高考文科 683 分创纪录，国产 Agent 应用加速落地</a></h3>
+    <p class="summary">字节跳动豆包大模型在模拟高考中取得文科 683 分（创纪录）、理科 648 分，6 科单科第一。同期，出门问问推出全球首款 Agentic AI 产品 TicNote，合合信息冲刺港交所（估值 218 亿），消费级 AI 超级应用生态加速成型。</p>
+    <div class="meta">
+      <a class="source" href="https://www.bytedance.com/" target="_blank" rel="noopener">综合报道</a>
+      <span class="date">2025-06-28</span>
     </div>
+  </article>
 
-    <table class="ranking-table">
-      <thead><tr><th>排名</th><th>项目</th><th>语言</th><th>总 Star</th><th>本周</th><th>分类</th></tr></thead>
-      <tbody>
-        <tr>
-          <td class="rnk rnk-1">#1</td>
-          <td><a href="https://github.com/calesthio/OpenMontage" target="_blank">calesthio/OpenMontage</a></td>
-          <td>Python</td><td>19,114</td><td style="color:var(--green);">+15,000</td>
-          <td>视频制作</td>
-        </tr>
-        <tr>
-          <td class="rnk rnk-2">#2</td>
-          <td><a href="https://github.com/chopratejas/headroom" target="_blank">chopratejas/headroom</a></td>
-          <td>Python</td><td>39,000</td><td style="color:var(--green);">+13,000</td>
-          <td>上下文压缩</td>
-        </tr>
-        <tr>
-          <td class="rnk rnk-3">#3</td>
-          <td><a href="https://github.com/Panniantong/Agent-Reach" target="_blank">Panniantong/Agent-Reach</a></td>
-          <td>Python</td><td>35,000</td><td style="color:var(--green);">+8,300</td>
-          <td>网络搜索</td>
-        </tr>
-        <tr>
-          <td class="rnk ">#4</td>
-          <td><a href="https://github.com/addyosmani/agent-skills" target="_blank">addyosmani/agent-skills</a></td>
-          <td>Shell</td><td>64,000</td><td style="color:var(--green);">+7,200</td>
-          <td>工程规范</td>
-        </tr>
-        <tr>
-          <td class="rnk ">#5</td>
-          <td><a href="https://github.com/NVIDIA/SkillSpector" target="_blank">NVIDIA/SkillSpector</a></td>
-          <td>Python</td><td>8,400</td><td style="color:var(--green);">+5,000</td>
-          <td>安全审计</td>
-        </tr>
-        <tr>
-          <td class="rnk ">#6</td>
-          <td><a href="https://github.com/DeusData/codebase-memory-mcp" target="_blank">DeusData/codebase-memory-mcp</a></td>
-          <td>C</td><td>8,500</td><td style="color:var(--green);">+4,200</td>
-          <td>代码索引</td>
-        </tr>
-        <tr>
-          <td class="rnk ">#7</td>
-          <td><a href="https://github.com/ZhuLinsen/daily_stock_analysis" target="_blank">ZhuLinsen/daily_stock_analysis</a></td>
-          <td>Python</td><td>48,392</td><td style="color:var(--green);">+7,000</td>
-          <td>量化分析</td>
-        </tr>
-        <tr>
-          <td class="rnk ">#8</td>
-          <td><a href="https://github.com/phuryn/pm-skills" target="_blank">phuryn/pm-skills</a></td>
-          <td>Markdown</td><td>20,000</td><td style="color:var(--green);">+3,000</td>
-          <td>产品经理</td>
-        </tr>
-        <tr>
-          <td class="rnk ">#9</td>
-          <td><a href="https://github.com/mukul975/Anthropic-Cybersecurity-Skills" target="_blank">mukul975/Anthropic-Cybersecurity-Skills</a></td>
-          <td>Python</td><td>20,533</td><td style="color:var(--green);">+4,000</td>
-          <td>网络安全</td>
-        </tr>
-        <tr>
-          <td class="rnk ">#10</td>
-          <td><a href="https://github.com/lfnovo/open-notebook" target="_blank">lfnovo/open-notebook</a></td>
-          <td>TypeScript</td><td>32,000</td><td style="color:var(--green);">+2,400</td>
-          <td>知识管理</td>
-        </tr>
-        <tr>
-          <td class="rnk ">#11</td>
-          <td><a href="https://github.com/stablyai/orca" target="_blank">stablyai/orca</a></td>
-          <td>TypeScript</td><td>7,188</td><td style="color:var(--green);">+1,397</td>
-          <td>多 Agent</td>
-        </tr>
-        <tr>
-          <td class="rnk ">#12</td>
-          <td><a href="https://github.com/google-research/timesfm" target="_blank">google-research/timesfm</a></td>
-          <td>Python</td><td>24,079</td><td style="color:var(--green);">+1,500</td>
-          <td>时序预测</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+</main>
 
-
-  <!-- ==================== TAB: NEWS ==================== -->
-  <div class="tab-content" id="tab-news">
-    <div class="section-header">
-      <h2>📰 AI 社区资讯</h2>
-      <span class="badge">2026年6月 · 实时聚合</span>
-    </div>
-
-    <div class="news-list">
-
-      <div class="news-item">
-        <a href="https://www.chinaz.com/ainews/29029.shtml" target="_blank" rel="noopener">GPT-5.6 或于下周登场，主打 Agent 级操作能力</a>
-        <div class="news-meta">
-          <span class="source">站长之家</span><span>2026-06-22</span>
-        </div>
-        <p class="news-snippet">上下文窗口扩容至 150 万 Token，可执行 Playwright 浏览器自动化，token 成本或降至 Claude Fable5 的三分之一。</p>
-      </div>
-
-      <div class="news-item">
-        <a href="https://so.html5.qq.com/page/real/search_news?docid=70000021_2076a368fa692652" target="_blank" rel="noopener">全球 AI 主权角逐加速：智能体商业化元年到来</a>
-        <div class="news-meta">
-          <span class="source">企鹅号</span><span>2026-06-20</span>
-        </div>
-        <p class="news-snippet">微软 Copilot Studio 上线 Agent Marketplace，4.2 万家企业构建生产级智能体；Google Mariner 2.0 跨浏览器多任务实测成功率升至 82%。</p>
-      </div>
-
-      <div class="news-item">
-        <a href="https://www.toutiao.com/article/7653406940504015410" target="_blank" rel="noopener">GitHub 本周 AI Agent 项目大洗牌，头部突破 233k Star</a>
-        <div class="news-meta">
-          <span class="source">今日头条</span><span>2026-06-20</span>
-        </div>
-        <p class="news-snippet">obra/superpowers 以 233k Star 登顶 Agent 技能框架榜首，NousResearch/hermes-agent、langflow、Dify 紧随其后。</p>
-      </div>
-
-      <div class="news-item">
-        <a href="https://www.toutiao.com/article/7651962697010479668" target="_blank" rel="noopener">GitHub 周报：8 大 AI 项目单周获 5 万+ Star</a>
-        <div class="news-meta">
-          <span class="source">今日头条</span><span>2026-06-16</span>
-        </div>
-        <p class="news-snippet">Agent Skills 以 +11K Star 领跑，Headroom Token 压缩工具紧随其后，苹果 container 容器工具成黑马。</p>
-      </div>
-
-      <div class="news-item">
-        <a href="https://m.sohu.com/a/1035472711_122558976" target="_blank" rel="noopener">2026年6月 AI 全景：智能体时代全面开启</a>
-        <div class="news-meta">
-          <span class="source">搜狐</span><span>2026-06-12</span>
-        </div>
-        <p class="news-snippet">MiniMax M3 实现国产 AI 从追赶到领跑，150 万 Token 超长上下文成旗舰标配，行业迈向"按厘计价"普惠时代。</p>
-      </div>
-
-      <div class="news-item">
-        <a href="https://openagent.bot/blog/latest-open-source-models-june-2026" target="_blank" rel="noopener">Latest Open-Source Models to Watch in June 2026</a>
-        <div class="news-meta">
-          <span class="source">OpenAgent.bot</span><span>2026-06</span>
-        </div>
-        <p class="news-snippet">Llama 4 MoE、Qwen3.5、Mistral Large 3、Phi-4 — 2026年6月最值得关注的四个开源模型，MoE 架构全面铺开。</p>
-      </div>
-
-      <div class="news-item">
-        <a href="https://www.toutiao.com/article/7648459853253394979" target="_blank" rel="noopener">6 月 AI 大战：参数竞赛已死，Agent 生态为王</a>
-        <div class="news-meta">
-          <span class="source">今日头条</span><span>2026-06-07</span>
-        </div>
-        <p class="news-snippet">大模型竞争主战场从"谁的模型更强"转向"谁的生态更能让 Agent 跑起来"，OpenAI、Anthropic、Google 均转向 Agent 工具调用优化。</p>
-      </div>
-
-      <div class="news-item">
-        <a href="https://www.marktechpost.com" target="_blank" rel="noopener">Perplexity Moves Deep Research Into Computer, Routing Across 20+ Frontier Models</a>
-        <div class="news-meta">
-          <span class="source">MarkTechPost</span><span>2026-06-11</span>
-        </div>
-        <p class="news-snippet">Perplexity Deep Research 集成到 Perplexity Computer，将复杂问题拆解为子任务并路由至 20+ 前沿模型。</p>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <div class="footer">
-    <p>
-      数据来源：
-      <a href="https://github.com/trending?since=weekly" target="_blank" rel="noopener">GitHub Trending Weekly</a>
-      &nbsp;·&nbsp;
-      <a href="https://github.com/trending/python?since=weekly" target="_blank" rel="noopener">GitHub Trending Python</a>
-      &nbsp;·&nbsp;
-      各项目公开 README
-    </p>
-    <p>中文解读基于公开资料整理 · 仅供选型参考 · 使用前请自行评估安全性与许可协议</p>
-    <p style="opacity:0.5;margin-top:4px;">AI Radar · Generated 2026-06-25 · 保持更新中</p>
-  </div>
-
-</div>
-
-<script>
-function switchTab(tab, el) {
-  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.topbar-nav a').forEach(a => a.classList.remove('active'));
-  document.getElementById('tab-' + tab).classList.add('active');
-  el.classList.add('active');
-}
-</script>
-
+<footer>
+  AI Radar · 资讯来源包括 Google AI、Anthropic、OpenAI、Reuters、华为、MiniMax 等 · 每日更新
+</footer>
 </body>
 </html>
