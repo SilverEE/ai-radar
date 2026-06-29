@@ -745,25 +745,23 @@ function switchTab(tab) {
   document.getElementById('tab-' + tab).classList.add('active');
 }
 
-// 信息卡片整卡可点击：点击卡片空白区域打开标题链接
+// 资讯卡片整卡可点击：点击卡片任意位置触发标题链接
 document.querySelectorAll('.news-card').forEach(card => {
-  // 阻止卡片内链接的冒泡，防止双重触发
-  card.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', function(e) { e.stopPropagation(); });
-  });
-  card.addEventListener('click', function() {
+  card.addEventListener('click', function(e) {
+    // 如果用户点的是卡片内的 <a>，让浏览器原生行为处理
+    if (e.target.closest('a')) return;
+    // 否则模拟点击标题链接，利用 <a> 原生 target="_blank" 打开新标签页
     const link = this.querySelector('h3 a');
-    if (link) window.open(link.href, '_blank');
+    if (link) link.click();
   });
 });
 
 // Skill 排行条目可点击：点击条目打开对应链接
 document.querySelectorAll('.skill-row').forEach(row => {
-  row.style.cursor = 'pointer';
   row.addEventListener('click', function(e) {
     if (e.target.closest('a')) return;
     const link = this.querySelector('a');
-    if (link) window.open(link.href, '_blank');
+    if (link) link.click();
   });
 });
 </script>
