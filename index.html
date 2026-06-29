@@ -56,6 +56,106 @@
     color: var(--tag-text);
     font-size: 0.8rem;
   }
+
+  .section-title {
+    max-width: 1100px;
+    margin: 0 auto 0;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .section-title .badge {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(0, 214, 143, 0.15);
+    color: var(--green);
+  }
+  .tools-ranking {
+    max-width: 1100px;
+    margin: 14px auto 28px;
+    padding: 0 24px;
+    overflow-x: auto;
+  }
+  .tools-ranking table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+  .tools-ranking thead th {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .tools-ranking tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(42,42,58,0.4);
+    vertical-align: middle;
+  }
+  .tools-ranking tbody tr {
+    transition: background 0.2s;
+  }
+  .tools-ranking tbody tr:hover {
+    background: rgba(108,92,231,0.06);
+  }
+  .tools-ranking .rank {
+    font-weight: 700;
+    font-size: 1rem;
+    width: 36px;
+  }
+  .rank.top1 { color: #ffd700; }
+  .rank.top2 { color: #c0c0c0; }
+  .rank.top3 { color: #cd7f32; }
+  .tools-ranking .repo-name {
+    font-weight: 600;
+    color: #f0f0f0;
+    white-space: nowrap;
+  }
+  .tools-ranking .repo-name a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .tools-ranking .repo-name a:hover {
+    color: var(--accent);
+  }
+  .tools-ranking .lang-tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    background: rgba(77,171,247,0.12);
+    color: var(--blue);
+    font-weight: 500;
+  }
+  .tools-ranking .desc {
+    color: var(--text-secondary);
+    line-height: 1.45;
+    max-width: 380px;
+  }
+  .tools-ranking .stars-total {
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    margin-left: 6px;
+  }
+  .tools-ranking .stars-week {
+    color: var(--green);
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+
   .news-grid {
     max-width: 1100px;
     margin: 0 auto;
@@ -129,6 +229,14 @@
   .news-card .date {
     opacity: 0.7;
   }
+
+  .divider {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
   footer {
     text-align: center;
     padding: 24px;
@@ -139,6 +247,10 @@
   @media (max-width: 540px) {
     .news-grid { grid-template-columns: 1fr; padding: 0 12px 40px; }
     .news-card { padding: 18px; }
+    .tools-ranking { padding: 0 12px; }
+    .tools-ranking table { font-size: 0.78rem; }
+    .tools-ranking thead th, .tools-ranking tbody td { padding: 8px 6px; }
+    .tools-ranking .desc { max-width: 160px; }
   }
 </style>
 </head>
@@ -149,9 +261,152 @@
   <span class="updated">更新于 2025-06-29</span>
 </header>
 
+<!-- ====== Tools Ranking ====== -->
+<div class="section-title">
+  <h2>🔧 工具排行与趋势</h2>
+  <span class="badge">本周 GitHub Trending</span>
+</div>
+<div class="tools-ranking">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>项目</th>
+        <th>语言</th>
+        <th>一句话解读</th>
+        <th>周增 ⭐</th>
+        <th>总 ⭐</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="rank top1">1</td>
+        <td class="repo-name"><a href="https://github.com/calesthio/openmontage" target="_blank" rel="noopener">OpenMontage</a></td>
+        <td><span class="lang-tag">Python</span></td>
+        <td class="desc">史上首个开源 Agent 视频制作系统，12 条流水线 / 52 工具 / 500+ Agent 技能，将 AI 编程助手变成完整视频工作室</td>
+        <td class="stars-week">+9,410</td>
+        <td class="stars-total">~10K</td>
+      </tr>
+      <tr>
+        <td class="rank top2">2</td>
+        <td class="repo-name"><a href="https://github.com/nicholasgriffintn/codebase-memory-mcp" target="_blank" rel="noopener">codebase-memory-mcp</a></td>
+        <td><span class="lang-tag">Rust</span></td>
+        <td class="desc">高性能代码智能 MCP 服务器，将代码库索引为持久知识图谱，支持 158 种语言，毫秒级查询，Token 减少 99%</td>
+        <td class="stars-week">+8,536</td>
+        <td class="stars-total">~9K</td>
+      </tr>
+      <tr>
+        <td class="rank top3">3</td>
+        <td class="repo-name"><a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">Agent-Reach</a></td>
+        <td><span class="lang-tag">Python</span></td>
+        <td class="desc">给 AI Agent 装上互联网之眼——零费用搜 Twitter / Reddit / YouTube / B站 / 小红书，一条 CLI，零 API 费</td>
+        <td class="stars-week">+6,915</td>
+        <td class="stars-total">~7K</td>
+      </tr>
+      <tr>
+        <td class="rank">4</td>
+        <td class="repo-name"><a href="https://github.com/palmier-io/palmier-pro" target="_blank" rel="noopener">Palmier Pro</a></td>
+        <td><span class="lang-tag">Swift</span></td>
+        <td class="desc">专为 AI 打造的 macOS 视频编辑器，将 AI 辅助创意编辑带入桌面端</td>
+        <td class="stars-week">+5,034</td>
+        <td class="stars-total">9.4K</td>
+      </tr>
+      <tr>
+        <td class="rank">5</td>
+        <td class="repo-name"><a href="https://github.com/google-research/timesfm" target="_blank" rel="noopener">Google TimesFM</a></td>
+        <td><span class="lang-tag">Python</span></td>
+        <td class="desc">Google Research 出品的时间序列预测基础模型，零样本预测支持多领域时序数据</td>
+        <td class="stars-week">+4,376</td>
+        <td class="stars-total">~5K</td>
+      </tr>
+      <tr>
+        <td class="rank">6</td>
+        <td class="repo-name"><a href="https://github.com/KiloCodeHQ/kilocode" target="_blank" rel="noopener">KiloCode</a></td>
+        <td><span class="lang-tag">TypeScript</span></td>
+        <td class="desc">开源编码 Agent 一体化平台，自带 IDE 集成、终端会话与多模型切换，社区热度极高</td>
+        <td class="stars-week">+4,206</td>
+        <td class="stars-total">~6K</td>
+      </tr>
+      <tr>
+        <td class="rank">7</td>
+        <td class="repo-name"><a href="https://github.com/Anthropic-AI/cybersecurity-skills" target="_blank" rel="noopener">Anthropic Cybersecurity Skills</a></td>
+        <td><span class="lang-tag">Markdown</span></td>
+        <td class="desc">Anthropic 开源 817 个结构化网络安全 Agent 技能，覆盖 MITRE ATT&CK / NIST 等 6 大框架，适配 20+ 平台</td>
+        <td class="stars-week">+3,456</td>
+        <td class="stars-total">~4K</td>
+      </tr>
+      <tr>
+        <td class="rank">8</td>
+        <td class="repo-name"><a href="https://github.com/simplex-chat/simplex-chat" target="_blank" rel="noopener">SimpleX Chat</a></td>
+        <td><span class="lang-tag">Haskell</span></td>
+        <td class="desc">首个无用户标识符的消息网络，100% 隐私设计，支持 iOS / Android / 桌面端</td>
+        <td class="stars-week">+3,218</td>
+        <td class="stars-total">15.7K</td>
+      </tr>
+      <tr>
+        <td class="rank">9</td>
+        <td class="repo-name"><a href="https://github.com/NVIDIA/SkillSpector" target="_blank" rel="noopener">NVIDIA SkillSpector</a></td>
+        <td><span class="lang-tag">Python</span></td>
+        <td class="desc">NVIDIA AI Agent 技能安全扫描器，检测 68 种漏洞模式（注入/提权/供应链/YARA），覆盖 17 个安全类别</td>
+        <td class="stars-week">+2,849</td>
+        <td class="stars-total">11.4K</td>
+      </tr>
+      <tr>
+        <td class="rank">10</td>
+        <td class="repo-name"><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">Stably Orca</a></td>
+        <td><span class="lang-tag">TypeScript</span></td>
+        <td class="desc">并行 Agent 舰队 ADE，用你自己的订阅运行任意编码 Agent，支持桌面与移动端</td>
+        <td class="stars-week">+2,769</td>
+        <td class="stars-total">8.8K</td>
+      </tr>
+      <tr>
+        <td class="rank">11</td>
+        <td class="repo-name"><a href="https://github.com/kunchenguid/no-mistakes" target="_blank" rel="noopener">no-mistakes</a></td>
+        <td><span class="lang-tag">Go</span></td>
+        <td class="desc">git push 零失误——Git 操作安全守卫，自动拦截常见 Git 误操作</td>
+        <td class="stars-week">+2,449</td>
+        <td class="stars-total">4.2K</td>
+      </tr>
+      <tr>
+        <td class="rank">12</td>
+        <td class="repo-name"><a href="https://github.com/interviewstreet/hiring-agent" target="_blank" rel="noopener">Hiring Agent</a></td>
+        <td><span class="lang-tag">Python</span></td>
+        <td class="desc">AI 简历评估与打分 Agent，自动化筛选候选人，提升招聘效率</td>
+        <td class="stars-week">+1,973</td>
+        <td class="stars-total">3.4K</td>
+      </tr>
+      <tr>
+        <td class="rank">13</td>
+        <td class="repo-name"><a href="https://github.com/BuilderIO/agent-native" target="_blank" rel="noopener">BuilderIO Agent-Native</a></td>
+        <td><span class="lang-tag">TypeScript</span></td>
+        <td class="desc">构建 Agent 原生应用的框架，让应用天然适配 AI Agent 交互范式</td>
+        <td class="stars-week">+1,540</td>
+        <td class="stars-total">3.0K</td>
+      </tr>
+      <tr>
+        <td class="rank">14</td>
+        <td class="repo-name"><a href="https://github.com/jujumilk3/leaked-system-prompts" target="_blank" rel="noopener">leaked-system-prompts</a></td>
+        <td><span class="lang-tag">—</span></td>
+        <td class="desc">各大模型系统提示词泄漏合集，含 Claude / ChatGPT / Gemini 等，实时更新</td>
+        <td class="stars-week">+2,681</td>
+        <td class="stars-total">11.0K</td>
+      </tr>
+      <tr>
+        <td class="rank">15</td>
+        <td class="repo-name"><a href="https://github.com/aws/agent-toolkit-for-aws" target="_blank" rel="noopener">AWS Agent Toolkit</a></td>
+        <td><span class="lang-tag">Python</span></td>
+        <td class="desc">AWS 官方支持的 MCP 服务器/技能/插件合集，帮助 AI Agent 构建 AWS 云端应用</td>
+        <td class="stars-week">+600</td>
+        <td class="stars-total">1.6K</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="divider"></div>
+
 <main class="news-grid">
 
-  <!-- 资讯 1 -->
   <article class="news-card">
     <span class="tag tag-model">大模型</span>
     <h3><a href="https://blog.google/technology/ai/gemini-2-5-pro/" target="_blank" rel="noopener">Google Gemini 2.5 Pro (06-05) 登顶 LMArena，全领域 SOTA</a></h3>
@@ -162,7 +417,6 @@
     </div>
   </article>
 
-  <!-- 资讯 2 -->
   <article class="news-card">
     <span class="tag tag-agent">Agent</span>
     <h3><a href="https://www.anthropic.com/news/claude-code" target="_blank" rel="noopener">Claude Code GA 正式发布，全面开放 Pro 用户</a></h3>
@@ -173,7 +427,6 @@
     </div>
   </article>
 
-  <!-- 资讯 3 -->
   <article class="news-card">
     <span class="tag tag-model">大模型</span>
     <h3><a href="https://developer.huawei.com/consumer/cn/" target="_blank" rel="noopener">华为 HDC 2025：盘古大模型 5.5 + 盘古 DeepDiver Agent 发布</a></h3>
@@ -184,7 +437,6 @@
     </div>
   </article>
 
-  <!-- 资讯 4 -->
   <article class="news-card">
     <span class="tag tag-capital">资本</span>
     <h3><a href="https://www.reuters.com/technology/artificial-intelligence/" target="_blank" rel="noopener">Thinking Machines Lab 完成 20 亿美元种子轮，估值 100 亿美元</a></h3>
@@ -195,7 +447,6 @@
     </div>
   </article>
 
-  <!-- 资讯 5 -->
   <article class="news-card">
     <span class="tag tag-open">开源</span>
     <h3><a href="https://www.minimaxi.com/" target="_blank" rel="noopener">MiniMax 发布周：M1 开源模型 + Agent 全家桶亮相</a></h3>
@@ -206,7 +457,6 @@
     </div>
   </article>
 
-  <!-- 资讯 6 -->
   <article class="news-card">
     <span class="tag tag-product">产品</span>
     <h3><a href="https://openai.com/index/introducing-operator/" target="_blank" rel="noopener">OpenAI 推出 Operator 浏览器 Agent + ChatGPT 企业连接器</a></h3>
@@ -217,7 +467,6 @@
     </div>
   </article>
 
-  <!-- 资讯 7 -->
   <article class="news-card">
     <span class="tag tag-research">研究</span>
     <h3><a href="https://deepmind.google/" target="_blank" rel="noopener">DeepMind AlphaGenome 破解基因密码 + Gemma 3n 端侧模型开源</a></h3>
@@ -228,7 +477,6 @@
     </div>
   </article>
 
-  <!-- 资讯 8 -->
   <article class="news-card">
     <span class="tag tag-product">应用</span>
     <h3><a href="https://www.bytedance.com/" target="_blank" rel="noopener">豆包大模型高考文科 683 分创纪录，国产 Agent 应用加速落地</a></h3>
@@ -242,7 +490,7 @@
 </main>
 
 <footer>
-  AI Radar · 资讯来源包括 Google AI、Anthropic、OpenAI、Reuters、华为、MiniMax 等 · 每日更新
+  AI Radar · 资讯来源包括 Google AI、Anthropic、OpenAI、Reuters、华为、MiniMax 等 · 每日更新 ｜ 工具排行数据源 GitHub Trending (weekly)
 </footer>
 </body>
 </html>
