@@ -148,340 +148,277 @@
   .news-card .summary {
     font-size: 0.88rem;
     color: var(--text-secondary);
-    margin-bottom: 14px;
-    line-height: 1.55;
+    margin-bottom: 10px;
   }
   .news-card .meta {
+    font-size: 0.75rem;
+    color: #6a6a80;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.78rem;
-    color: var(--text-secondary);
+    gap: 14px;
   }
-  .news-card .source {
-    color: var(--accent);
-    text-decoration: none;
-    font-weight: 500;
-  }
-  .news-card .source:hover { text-decoration: underline; }
-  .news-card .date { opacity: 0.7; }
 
-  .skill-section {
-    max-width: 900px;
+  .rank-section {
+    max-width: 1000px;
     margin: 0 auto;
     padding: 24px 24px 60px;
   }
-  .skill-table {
+  .rank-table {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
+    border-collapse: collapse;
     background: var(--card-bg);
-    border: 1px solid var(--border);
     border-radius: 14px;
     overflow: hidden;
+    border: 1px solid var(--border);
   }
-  .skill-table thead th {
-    padding: 14px 20px;
+  .rank-table thead {
+    background: rgba(108, 92, 231, 0.1);
+  }
+  .rank-table th {
+    padding: 14px 16px;
     text-align: left;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
+    font-weight: 600;
     color: var(--text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     border-bottom: 1px solid var(--border);
+  }
+  .rank-table td {
+    padding: 14px 16px;
+    font-size: 0.88rem;
+    border-bottom: 1px solid rgba(42,42,58,0.5);
+  }
+  .rank-table tbody tr:hover {
     background: rgba(108, 92, 231, 0.06);
   }
-  .skill-table tbody td {
-    padding: 14px 20px;
-    font-size: 0.9rem;
-    border-bottom: 1px solid rgba(42, 42, 58, 0.6);
-    vertical-align: middle;
-  }
-  .skill-table tbody tr:last-child td {
-    border-bottom: none;
-  }
-  .skill-table tbody tr:hover {
-    background: rgba(108, 92, 231, 0.05);
-  }
-  .rank-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
+  .rank-table .rank-num {
+    width: 48px;
+    text-align: center;
     font-weight: 700;
-    font-size: 0.85rem;
+    font-size: 1rem;
   }
-  .rank-1 { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #000; }
-  .rank-2 { background: linear-gradient(135deg, #94a3b8, #64748b); color: #fff; }
-  .rank-3 { background: linear-gradient(135deg, #d97706, #92400e); color: #fff; }
-  .rank-other { background: var(--border); color: var(--text-secondary); }
-  .skill-name {
+  .rank-1 { color: #ffd700; }
+  .rank-2 { color: #c0c0c0; }
+  .rank-3 { color: #cd7f32; }
+  .rank-table .skill-name {
     font-weight: 600;
     color: #f0f0f0;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    font-family: "SF Mono", "Fira Code", monospace;
+    font-size: 0.85rem;
   }
-  .skill-desc {
+  .rank-table .skill-desc {
+    color: var(--text-secondary);
     font-size: 0.82rem;
-    color: var(--text-secondary);
-    max-width: 320px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
-  .skill-category {
-    display: inline-block;
-    padding: 2px 10px;
-    border-radius: 12px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    background: var(--tag-bg);
-    color: var(--tag-text);
+  .rank-table .stat {
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    font-weight: 500;
   }
-  .skill-dl {
-    font-size: 0.82rem;
-    color: var(--green);
-    font-weight: 600;
-  }
-  .skill-author {
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-    opacity: 0.6;
-  }
-  .skill-week {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    text-align: center;
-    margin: 12px 0 4px;
+  .rank-table .score {
+    font-weight: 700;
+    color: var(--accent);
   }
 
   footer {
     text-align: center;
-    padding: 24px;
-    color: var(--text-secondary);
-    font-size: 0.78rem;
+    padding: 20px;
+    color: #5a5a70;
+    font-size: 0.8rem;
     border-top: 1px solid var(--border);
   }
-  @media (max-width: 540px) {
-    .news-grid { grid-template-columns: 1fr; padding: 0 12px 40px; }
-    .news-card { padding: 18px; }
-    .skill-table thead { display: none; }
-    .skill-table tbody td { display: block; padding: 10px 16px; }
-    .skill-table tbody tr { display: block; border-bottom: 1px solid var(--border); }
+  footer a {
+    color: var(--tag-text);
+    text-decoration: none;
+  }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 600px) {
+    .news-grid { grid-template-columns: 1fr; padding: 16px; }
+    .rank-section { padding: 16px; }
+    header h1 { font-size: 1.5rem; }
+    .rank-table th, .rank-table td { padding: 10px 8px; font-size: 0.78rem; }
   }
 </style>
 </head>
 <body>
+
 <header>
-  <h1>AI Radar</h1>
-  <p class="subtitle">人工智能前沿资讯 · 模型 · Agent · 产业动态 · Skill 排行</p>
-  <span class="updated">更新于 2026-06-29</span>
+  <h1>AI Radar · 人工智能资讯雷达</h1>
+  <p class="subtitle">聚焦大模型、Agent、产品、资本、开源与前沿研究</p>
+  <span class="updated">更新于 2026-06-29 星期一</span>
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('news')">AI 资讯</button>
-    <button class="tab-btn" onclick="switchTab('skills')">每周Skill排行</button>
+    <button class="tab-btn" onclick="switchTab('skills')">每周 Skill 排行</button>
   </div>
 </header>
 
-<!-- ========== AI 资讯 ========== -->
-<div id="tab-news" class="tab-content active">
-<main class="news-grid">
+<div class="tab-content active" id="tab-news">
+  <div class="news-grid">
 
-  <!-- 资讯 1 -->
-  <article class="news-card">
-    <span class="tag tag-agent">Agent</span>
-    <h3><a href="https://www.yeyulingfeng.com/a/806095.html" target="_blank" rel="noopener">微信 AI Agent 生态正式开放：京东、美团、滴滴等首批接入</a></h3>
-    <p class="summary">6月16日微信正式开放AI Agent生态接入，京东、美团、滴滴、携程、同程、肯德基等十几家头部平台成为首批合作伙伴。微信支付同步测试AI自主支付能力，14亿用户+近10亿小程序月活的生态一旦跑通，Agent对日常生活的渗透速度将远超任何单一AI产品。</p>
-    <div class="meta">
-      <a class="source" href="https://www.yeyulingfeng.com/a/806095.html" target="_blank" rel="noopener">夜雨聆风</a>
-      <span class="date">2026-06-23</span>
+    <div class="news-card">
+      <span class="tag tag-capital">资本</span>
+      <h3>DeepSeek 敲定首轮超 510 亿元融资，SpaceX 以 600 亿美元估值收购 Cursor</h3>
+      <p class="summary">DeepSeek 完成首轮外部融资，估值近 4000 亿元，投资方涵盖腾讯、宁德时代、网易、京东及国家 AI 产业基金。SpaceX 同步公布以全股票方式收购 AI 编程独角兽 Cursor，估值半年翻倍至 600 亿美元。</p>
+      <div class="meta"><span>2026-06-21</span><span>钛媒体 / 路透社</span></div>
     </div>
-  </article>
 
-  <!-- 资讯 2 -->
-  <article class="news-card">
-    <span class="tag tag-product">产品</span>
-    <h3><a href="https://www.yeyulingfeng.com/a/806095.html" target="_blank" rel="noopener">Anthropic 发布 Claude Tag：AI 正式成为 Slack 团队成员</a></h3>
-    <p class="summary">6月23日Anthropic发布Claude Tag，以"AI虚拟团队成员"身份直接加入Slack频道。团队可在频道中@Claude派活，任务进度回写到线程。此举标志着Agent从单点工具向嵌入日常工作流的工程化迈进，Karpathy公开X评价此举"方向正确"。</p>
-    <div class="meta">
-      <a class="source" href="https://www.yeyulingfeng.com/a/806095.html" target="_blank" rel="noopener">夜雨聆风</a>
-      <span class="date">2026-06-23</span>
+    <div class="news-card">
+      <span class="tag tag-product">产品</span>
+      <h3>OpenAI 发布双向语音模型 Bidi 1，ChatGPT 语音交互范式根本转变</h3>
+      <p class="summary">ChatGPT 上线双向 AI 语音模型 Bidi 1，支持用户边说话边监听，可中途打断并发出新指令。模型能够实时切换执行，标志着人机对话从"你说我听"升级为"边听边想"。</p>
+      <div class="meta"><span>2026-06-25</span><span>IT之家</span></div>
     </div>
-  </article>
 
-  <!-- 资讯 3 -->
-  <article class="news-card">
-    <span class="tag tag-open">开源</span>
-    <h3><a href="https://www.yeyulingfeng.com/a/806095.html" target="_blank" rel="noopener">智谱 GLM-5.2 MIT 协议开源：1M 上下文 + 全栈国产算力</a></h3>
-    <p class="summary">智谱6月15日发布GLM-5.2，以MIT协议全量开源。744B参数（激活40B），支持100万token超长上下文。在私有评测Code V3中表现亮眼，消息一出港股智谱盘中飙涨超40%。国产大模型不再只追参数规模，开始死磕真正能用起来的能力。</p>
-    <div class="meta">
-      <a class="source" href="https://www.yeyulingfeng.com/a/806095.html" target="_blank" rel="noopener">夜雨聆风</a>
-      <span class="date">2026-06-23</span>
+    <div class="news-card">
+      <span class="tag tag-model">大模型</span>
+      <h3>Anthropic 发布 Claude Fable 5 &amp; Mythos 5，因出口管制紧急关停</h3>
+      <p class="summary">Anthropic 发布两款旗舰模型，Fable 5 在软件工程、知识工作、科学研究等领域位居行业第一。随后美国政府以国家安全为由要求关停，所有客户访问权限被突然中止。</p>
+      <div class="meta"><span>2026-06-17</span><span>华鑫证券 / Anthropic</span></div>
     </div>
-  </article>
 
-  <!-- 资讯 4 -->
-  <article class="news-card">
-    <span class="tag tag-research">研究</span>
-    <h3><a href="https://www.yeyulingfeng.com/a/806095.html" target="_blank" rel="noopener">阿里开源 Qwen-AgentWorld：让 Agent 在脑中先"模拟"再行动</a></h3>
-    <p class="summary">6月24日阿里通义千问发布并开源Qwen-AgentWorld——首个原生语言世界模型(LWM)，提供35B-A3B与397B-A17B两种规格。Agent可在执行前先在内部世界模型中模拟推演，然后再行动，大幅提升复杂任务的成功率与安全性。</p>
-    <div class="meta">
-      <a class="source" href="https://www.yeyulingfeng.com/a/806095.html" target="_blank" rel="noopener">夜雨聆风</a>
-      <span class="date">2026-06-24</span>
+    <div class="news-card">
+      <span class="tag tag-open">开源</span>
+      <h3>智谱 GLM-5.2 百万 Token 上线并开源，登顶 CodeArena 编码榜</h3>
+      <p class="summary">GLM-5.2 以 100 万 Token 上下文窗口、MIT 协议全面开源，在 CodeArena 全球前端开发评估中排名第一。模型可在单轮连续任务中处理 88 万以上 Token，性能介于 Claude Opus 4.7 与 4.8 之间。</p>
+      <div class="meta"><span>2026-06-16</span><span>智谱AI</span></div>
     </div>
-  </article>
 
-  <!-- 资讯 5 -->
-  <article class="news-card">
-    <span class="tag tag-capital">资本</span>
-    <h3><a href="https://www.yeyulingfeng.com/a/806095.html" target="_blank" rel="noopener">48小时4位大将出走：谷歌AI遭遇史上最大人才危机</a></h3>
-    <p class="summary">6月24-25日，48小时内4名谷歌AI核心人才确认出走——AlphaFold缔造者/诺奖得主John Jumper加盟Anthropic，Transformer论文联合作者Noam Shazeer转投OpenAI，另有两位Gemini关键贡献者离职。胡润2026全球独角兽榜同期发布：Anthropic 6.6万亿、OpenAI 5.8万亿。</p>
-    <div class="meta">
-      <a class="source" href="https://www.yeyulingfeng.com/a/806095.html" target="_blank" rel="noopener">夜雨聆风</a>
-      <span class="date">2026-06-25</span>
+    <div class="news-card">
+      <span class="tag tag-model">大模型</span>
+      <h3>OpenRouter 发布 2026 开源 F4：DeepSeek / GLM / MiniMax / Nemotron</h3>
+      <p class="summary">OpenRouter 评选出四大决定性开源模型：DeepSeek V4 Flash（极致性价比）、GLM 5.2（开源编码最强）、MiniMax M3（多模态赛道）、Nemotron 3 Ultra（企业级部署）。开源与闭源差距稳定在 3-6 个月。</p>
+      <div class="meta"><span>2026-06-29</span><span>华尔街见闻 / 腾讯新闻</span></div>
     </div>
-  </article>
 
-  <!-- 资讯 6 -->
-  <article class="news-card">
-    <span class="tag tag-infra">算力</span>
-    <h3><a href="https://www.yeyulingfeng.com/a/806095.html" target="_blank" rel="noopener">OpenAI 联手博通发布自研推理芯片 Jalapeño，9个月完成流片</a></h3>
-    <p class="summary">6月24日OpenAI与博通联合发布首款自研AI推理芯片Jalapeño，从架构设计到流片仅9个月。工程样片已在GPT-5.3-Codex-Spark上跑通，硬刚英伟达推理市场。同期字节跳动据传洽购至少5万颗天数智芯国产AI芯片，算力基建竞争全面升级。</p>
-    <div class="meta">
-      <a class="source" href="https://www.yeyulingfeng.com/a/806095.html" target="_blank" rel="noopener">夜雨聆风</a>
-      <span class="date">2026-06-24</span>
+    <div class="news-card">
+      <span class="tag tag-capital">资本</span>
+      <h3>高通 266 亿元收购 AI 软件基础设施企业 Modular</h3>
+      <p class="summary">高通宣布以约 39.2 亿美元（266 亿人民币）收购 Modular，全面补强数据中心与全域 AI 软件能力。Modular 由 LLVM 之父 Chris Lattner 创立，专注硬件中立的 AI 原生软件栈。</p>
+      <div class="meta"><span>2026-06-27</span><span>PE星球 / 新浪财经</span></div>
     </div>
-  </article>
 
-  <!-- 资讯 7 -->
-  <article class="news-card">
-    <span class="tag tag-research">研究</span>
-    <h3><a href="https://blog.csdn.net/aibridge/article/details/162358258" target="_blank" rel="noopener">英伟达 ENPIRE 框架：AI Agent 首次自主操控机器人做科研</a></h3>
-    <p class="summary">英伟达GEAR实验室联合CMU与UC Berkeley推出ENPIRE框架，让AI Coding Agent能自主设计实验、编写代码、部署到物理机器人并分析结果。这是AI首次在物理世界中具备"假设→实验→验证→迭代"的完整科研闭环，将机器人技术迭代速度提升一个数量级。</p>
-    <div class="meta">
-      <a class="source" href="https://blog.csdn.net/aibridge/article/details/162358258" target="_blank" rel="noopener">AI工具宝箱</a>
-      <span class="date">2026-06-20</span>
+    <div class="news-card">
+      <span class="tag tag-agent">Agent</span>
+      <h3>千问发布 Qwen-AgentWorld 语言世界模型 + 具身大模型 Qwen-Robot 系列</h3>
+      <p class="summary">阿里千问推出全球首个原生语言世界模型 Qwen-AgentWorld，在 AgentWorldBench 上超越 GPT-5.4。同步发布包含 VLA 操作、VLN 移动和世界模型的完整具身智能系列，为机器人提供通用底座。</p>
+      <div class="meta"><span>2026-06-24</span><span>通义实验室 / 腾讯新闻</span></div>
     </div>
-  </article>
 
-  <!-- 资讯 8 -->
-  <article class="news-card">
-    <span class="tag tag-product">产品</span>
-    <h3><a href="http://www.capital-peak.com/news/2324" target="_blank" rel="noopener">超 25 个开源模型一周齐发 + 华为 HarmonyOS 7 Agent 架构发布</a></h3>
-    <p class="summary">6月初AI行业经历史上最密集开源模型发布周——英伟达Nemotron 3 Ultra(550B)、谷歌Gemma 4(12B全模态)、智谱GLM-5.2等超25个模型集中亮相，开源能力已达闭源旗舰约90%。同期华为HDC 2026发布HarmonyOS 7，系统全线向Agent架构演进，鸿蒙正式成为中国第二大手机操作系统。</p>
-    <div class="meta">
-      <a class="source" href="http://www.capital-peak.com/news/2324" target="_blank" rel="noopener">Cap-Peak</a>
-      <span class="date">2026-06-23</span>
+    <div class="news-card">
+      <span class="tag tag-agent">Agent</span>
+      <h3>Google Gemini 3.5 Flash 内置 Computer Use，多 Agent 时代全面爆发</h3>
+      <p class="summary">Google 将「计算机使用」能力作为内置工具集成至 Gemini 3.5 Flash，开发者可构建跨浏览器、移动端和桌面的智能体。同日微信支付发布 AI 专属卡，打通 AI Agent 支付闭环。</p>
+      <div class="meta"><span>2026-06-25</span><span>Hacker News / 微信支付</span></div>
     </div>
-  </article>
 
-</main>
+  </div>
 </div>
 
-<!-- ========== 每周Skill排行 ========== -->
-<div id="tab-skills" class="tab-content">
-<section class="skill-section">
-  <p class="skill-week">本周热门 AI Skill 排行 · 更新于 2026-06-29 · 数据来源：ClawdHub Top Charts</p>
-  <table class="skill-table">
-    <thead>
-      <tr>
-        <th style="width:60px">排名</th>
-        <th style="width:200px">Skill 名称</th>
-        <th>简介</th>
-        <th style="width:90px">分类</th>
-        <th style="width:90px">下载量</th>
-        <th style="width:90px">Stars</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><span class="rank-num rank-1">1</span></td>
-        <td><div class="skill-name">Skill Vetter<div class="skill-author">@spclaudehome</div></div></td>
-        <td><div class="skill-desc">Security-first skill vetting for AI agents. Use before installing any skill from ClawdHub, GitHub, or other sources.</div></td>
-        <td><span class="skill-category">安全审查</span></td>
-        <td><span class="skill-dl">260.1K</span></td>
-        <td>1.2K</td>
-      </tr>
-      <tr>
-        <td><span class="rank-num rank-2">2</span></td>
-        <td><div class="skill-name">Self-Improving + Proactive<div class="skill-author">@ivangdavila</div></div></td>
-        <td><div class="skill-desc">Self-reflection + Self-criticism + Self-learning + Self-organizing memory. Agent evaluates its own output and learns.</div></td>
-        <td><span class="skill-category">自我进化</span></td>
-        <td><span class="skill-dl">200.9K</span></td>
-        <td>1.2K</td>
-      </tr>
-      <tr>
-        <td><span class="rank-num rank-3">3</span></td>
-        <td><div class="skill-name">ontology<div class="skill-author">@oswalpalash</div></div></td>
-        <td><div class="skill-desc">Typed knowledge graph for structured agent memory and composable skills. Use when creating structured memory.</div></td>
-        <td><span class="skill-category">知识图谱</span></td>
-        <td><span class="skill-dl">190.5K</span></td>
-        <td>648</td>
-      </tr>
-      <tr>
-        <td><span class="rank-num rank-other">4</span></td>
-        <td><div class="skill-name">Gog<div class="skill-author">@steipete</div></div></td>
-        <td><div class="skill-desc">Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs. Unified Google integration.</div></td>
-        <td><span class="skill-category">生产力</span></td>
-        <td><span class="skill-dl">187.1K</span></td>
-        <td>933</td>
-      </tr>
-      <tr>
-        <td><span class="rank-num rank-other">5</span></td>
-        <td><div class="skill-name">SkillScan<div class="skill-author">@tokauthai</div></div></td>
-        <td><div class="skill-desc">Security gate for skills. Every new skill MUST pass SkillScan before use. Activate on any skill installation.</div></td>
-        <td><span class="skill-category">安全审查</span></td>
-        <td><span class="skill-dl">178.5K</span></td>
-        <td>39</td>
-      </tr>
-      <tr>
-        <td><span class="rank-num rank-other">6</span></td>
-        <td><div class="skill-name">Proactive Agent<div class="skill-author">@halthelobster</div></div></td>
-        <td><div class="skill-desc">Transform AI agents from task-followers into proactive partners that anticipate needs and take initiative.</div></td>
-        <td><span class="skill-category">Agent</span></td>
-        <td><span class="skill-dl">170.2K</span></td>
-        <td>811</td>
-      </tr>
-      <tr>
-        <td><span class="rank-num rank-other">7</span></td>
-        <td><div class="skill-name">Weather<div class="skill-author">@steipete</div></div></td>
-        <td><div class="skill-desc">Get current weather and forecasts (no API key required). Global weather data with multi-day forecasts.</div></td>
-        <td><span class="skill-category">工具</span></td>
-        <td><span class="skill-dl">161.9K</span></td>
-        <td>421</td>
-      </tr>
-      <tr>
-        <td><span class="rank-num rank-other">8</span></td>
-        <td><div class="skill-name">Multi Search Engine<div class="skill-author">@gpyangyoujun</div></div></td>
-        <td><div class="skill-desc">Multi search engine integration with 16 engines (7 CN + 9 Global). Advanced search operators, time filters, site search.</div></td>
-        <td><span class="skill-category">搜索</span></td>
-        <td><span class="skill-dl">154.5K</span></td>
-        <td>738</td>
-      </tr>
-      <tr>
-        <td><span class="rank-num rank-other">9</span></td>
-        <td><div class="skill-name">AdMapix<div class="skill-author">@fly0pants</div></div></td>
-        <td><div class="skill-desc">AdMapix raw data layer for ad creatives, apps, rankings, downloads/revenue, and market metrics.</div></td>
-        <td><span class="skill-category">数据</span></td>
-        <td><span class="skill-dl">131.4K</span></td>
-        <td>288</td>
-      </tr>
-      <tr>
-        <td><span class="rank-num rank-other">10</span></td>
-        <td><div class="skill-name">Agent Browser<div class="skill-author">@matrixy</div></div></td>
-        <td><div class="skill-desc">Headless browser automation CLI optimized for AI agents with accessibility tree snapshots and ref-based interaction.</div></td>
-        <td><span class="skill-category">自动化</span></td>
-        <td><span class="skill-dl">131.2K</span></td>
-        <td>430</td>
-      </tr>
-    </tbody>
-  </table>
-</section>
+<div class="tab-content" id="tab-skills">
+  <div class="rank-section">
+    <table class="rank-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Skill 名称</th>
+          <th>简介</th>
+          <th>下载量</th>
+          <th>⭐ 星数</th>
+          <th>综合得分</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="rank-num rank-1">1</td>
+          <td class="skill-name">feishu-evolver-wrapper</td>
+          <td class="skill-desc">飞书集成能力进化 Wrapper，管理 evolution loop 生命周期并发送飞书卡片报告</td>
+          <td class="stat">66,358</td>
+          <td class="stat">9</td>
+          <td class="score">67,258</td>
+        </tr>
+        <tr>
+          <td class="rank-num rank-2">2</td>
+          <td class="skill-name">imap-smtp-email</td>
+          <td class="skill-desc">通过 IMAP/SMTP 协议收发邮件，老牌邮件处理王者</td>
+          <td class="stat">48,277</td>
+          <td class="stat">103</td>
+          <td class="score">58,577</td>
+        </tr>
+        <tr>
+          <td class="rank-num rank-3">3</td>
+          <td class="skill-name">simmer</td>
+          <td class="skill-desc">预测市场 AI 接口，支持 Polymarket 和 Kalshi 交易</td>
+          <td class="stat">9,611</td>
+          <td class="stat">23</td>
+          <td class="score">11,911</td>
+        </tr>
+        <tr>
+          <td class="rank-num">4</td>
+          <td class="skill-name">skill-usefulness-audit</td>
+          <td class="skill-desc">审计已安装 Agent Skill 包的实用性，检测重叠、负担和冗余</td>
+          <td class="stat">1,283</td>
+          <td class="stat">67</td>
+          <td class="score">7,983</td>
+        </tr>
+        <tr>
+          <td class="rank-num">5</td>
+          <td class="skill-name">nexo-brain</td>
+          <td class="skill-desc">基于 Atkinson-Shiffrin 记忆模型的 AI Agent 认知记忆系统</td>
+          <td class="stat">5,631</td>
+          <td class="stat">3</td>
+          <td class="score">5,931</td>
+        </tr>
+        <tr>
+          <td class="rank-num">6</td>
+          <td class="skill-name">canonry</td>
+          <td class="skill-desc">Agent 优先的 AEO 操作平台，297 个版本高频迭代</td>
+          <td class="stat">5,617</td>
+          <td class="stat">1</td>
+          <td class="score">5,717</td>
+        </tr>
+        <tr>
+          <td class="rank-num">7</td>
+          <td class="skill-name">amber-phone-agent</td>
+          <td class="skill-desc">为 OpenClaw Agent 赋予真实手机操控能力，向导式设置</td>
+          <td class="stat">2,806</td>
+          <td class="stat">5</td>
+          <td class="score">3,306</td>
+        </tr>
+        <tr>
+          <td class="rank-num">8</td>
+          <td class="skill-name">shieldcortex</td>
+          <td class="skill-desc">AI Agent 持久化记忆与安全系统，语义搜索存储记忆</td>
+          <td class="stat">3,104</td>
+          <td class="stat">2</td>
+          <td class="score">3,304</td>
+        </tr>
+        <tr>
+          <td class="rank-num">9</td>
+          <td class="skill-name">ai-era-career-planner</td>
+          <td class="skill-desc">AI 时代职业规划师，帮助应对 AI 带来的职业冲击与机遇</td>
+          <td class="stat">3,179</td>
+          <td class="stat">0</td>
+          <td class="score">3,179</td>
+        </tr>
+        <tr>
+          <td class="rank-num">10</td>
+          <td class="skill-name">ai-insurance-advisor</td>
+          <td class="skill-desc">中国大陆保险 AI 助手，覆盖重疾险/医疗险/寿险等多种产品对比与方案规划</td>
+          <td class="stat">2,540</td>
+          <td class="stat">1</td>
+          <td class="score">2,640</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top:18px; color:var(--text-secondary); font-size:0.82rem; text-align:center;">
+      数据来源：ClawdHub 月榜（2026-05-16 ~ 06-15，30 天滚动）| 综合得分 = 下载量 + 星数 × 100
+    </p>
+  </div>
 </div>
 
 <footer>
-  AI Radar · 资讯来源包括 Google AI、Anthropic、OpenAI、智谱、阿里、英伟达等 · 每日更新 · Skill 排行数据来源 ClawdHub Top Charts 每周更新
+  <p>AI Radar · Powered by <a href="https://github.com/SilverEE/ai-radar" target="_blank">GitHub Pages</a> | 自动更新于 2026-06-29</p>
 </footer>
 
 <script>
@@ -492,5 +429,6 @@ function switchTab(tab) {
   document.getElementById('tab-' + tab).classList.add('active');
 }
 </script>
+
 </body>
 </html>
